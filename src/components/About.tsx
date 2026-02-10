@@ -6,9 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          As a creative developer based somewhere on earth i enjoy building
+          robust web and mobile applications having passion fo blending
+          technical expertise with creative edge. driven by curiosity, i always
+          explore to learn
         </p>
       </div>
     </div>
