@@ -1,0 +1,116 @@
+.resume-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.resume-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+}
+
+.resume-modal {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  height: min(88vh, 980px);
+  background: #0c0c0c;
+  border: 1px solid #2c2c2c;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.resume-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #242424;
+}
+
+.resume-modal-header p {
+  margin: 0;
+  color: #9aa3ad;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.resume-modal-header h3 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.resume-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-download,
+.resume-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #3a3a3a;
+  background: #161616;
+  color: #f2f4f6;
+  cursor: pointer;
+}
+
+.resume-download {
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+.resume-download:hover,
+.resume-close:hover {
+  color: #050505;
+  background: #d7dde4;
+  border-color: #d7dde4;
+}
+
+.resume-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.resume-frame {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: #111;
+}
+
+@media only screen and (max-width: 700px) {
+  .resume-overlay {
+    padding: 12px;
+  }
+
+  .resume-modal {
+    height: 92vh;
+    border-radius: 14px;
+  }
+
+  .resume-modal-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -15,7 +15,7 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h1>
           </div>
           <div className="landing-info">
-            <h3>A Creative</h3>
+            <h3>Software Dev</h3>
             <h2 className="landing-info-h2">
               <div className="landing-h2-1">Designer</div>
               <div className="landing-h2-2">Developer</div>

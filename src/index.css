@@ -8,7 +8,7 @@
   line-height: 1.5;
   scroll-behavior: smooth;
   color-scheme: light dark;
-  color: #eae5ec;
+  color: #ececec;
   background-color: var(--backgroundColor);
 
   font-synthesis: none;
@@ -18,8 +18,8 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #ff7f50;
-  --backgroundColor: #0b080c;
+  --accentColor: #d7dde4;
+  --backgroundColor: #050505;
   --vh: 100vh;
   --vh: 100svh;
 }

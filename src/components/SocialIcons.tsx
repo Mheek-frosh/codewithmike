@@ -6,10 +6,13 @@ import {
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import HoverLinks from "./HoverLinks";
+import ResumePreview from "./ResumePreview";
 
 const SocialIcons = () => {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
 
@@ -80,12 +83,18 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
+      <button
+        className="resume-button"
+        type="button"
+        onClick={() => setResumeOpen(true)}
+        data-cursor="disable"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
         </span>
-      </a>
+      </button>
+      <ResumePreview open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 };

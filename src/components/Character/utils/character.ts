@@ -3,6 +3,25 @@ import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
 
+const SKIN_COLOR = 0xc68642;
+const SKIN_ROUGHNESS = 0.74;
+
+const applyMaterial = (
+  mesh: THREE.Mesh,
+  material: THREE.Material | THREE.Material[]
+) => {
+  mesh.material = material;
+};
+
+const makeSkinMaterial = () =>
+  new THREE.MeshStandardMaterial({
+    color: SKIN_COLOR,
+    roughness: SKIN_ROUGHNESS,
+    metalness: 0.02,
+    map: null,
+    vertexColors: false,
+  });
+
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
@@ -28,69 +47,147 @@ const setCharacter = (
           async (gltf) => {
             character = gltf.scene;
             await renderer.compileAsync(character, camera, scene);
-            character.traverse((child: any) => {
-              if (child.isMesh) {
-                const mesh = child as THREE.Mesh;
-                child.castShadow = true;
-                child.receiveShadow = true;
-                mesh.frustumCulled = true;
+            character.traverse((child: THREE.Object3D) => {
+              if (!(child as THREE.Mesh).isMesh) return;
 
-                // Log names to console for debugging if needed
-                // console.log("Mesh:", child.name);
+              const mesh = child as THREE.Mesh;
+              child.castShadow = true;
+              child.receiveShadow = true;
+              mesh.frustumCulled = true;
 
-                const lowerName = child.name.toLowerCase();
+              const lowerName = child.name.toLowerCase();
 
-                // 1. STRICT EXCLUSIONS - DO NOT TOUCH THESE
+              if (
+                lowerName.includes("eye") ||
+                lowerName.includes("pupil") ||
+                lowerName.includes("sclera") ||
+                lowerName.includes("iris") ||
+                lowerName.includes("lash") ||
+                lowerName.includes("brow") ||
+                lowerName.includes("cornea") ||
+                lowerName.includes("eyebrow")
+              ) {
+                return;
+              }
 
-                // EYES AND EYEBROWS ONLY - Must keep original texture
-                // Explicitly excluding only eyes and eyebrows as user requested
-                if (lowerName.includes("eye") || lowerName.includes("pupil") || lowerName.includes("sclera") || lowerName.includes("iris") ||
-                  lowerName.includes("lash") || lowerName.includes("brow") || lowerName.includes("cornea") || lowerName.includes("eyebrow")) {
-                  return;
-                }
+              if (
+                lowerName.includes("computer") ||
+                lowerName.includes("desk") ||
+                lowerName.includes("screen") ||
+                lowerName.includes("monitor") ||
+                lowerName.includes("keyboard") ||
+                lowerName.includes("mouse") ||
+                lowerName.includes("table") ||
+                lowerName.includes("chair") ||
+                lowerName.includes("prop") ||
+                lowerName.includes("wire") ||
+                lowerName.includes("stand") ||
+                lowerName.includes("light") ||
+                lowerName.includes("display") ||
+                lowerName.includes("mac") ||
+                lowerName.includes("laptop") ||
+                lowerName.includes("glass") ||
+                lowerName.includes("button") ||
+                lowerName.includes("lamp") ||
+                lowerName.includes("shelf") ||
+                lowerName.includes("board") ||
+                lowerName.includes("key") ||
+                lowerName === "plane" ||
+                lowerName === "plane002" ||
+                lowerName === "plane003" ||
+                lowerName === "plane004" ||
+                lowerName === "plane.002" ||
+                lowerName === "plane.003" ||
+                lowerName === "plane.004" ||
+                lowerName.includes("cube002") ||
+                lowerName.includes("cube.002") ||
+                lowerName.includes("ground")
+              ) {
+                return;
+              }
 
-                // PROPS - Desktop, Computer, etc. - Keep original
-                if (lowerName.includes("computer") || lowerName.includes("desk") || lowerName.includes("screen") || lowerName.includes("monitor") ||
-                  lowerName.includes("keyboard") || lowerName.includes("mouse") || lowerName.includes("table") || lowerName.includes("chair") ||
-                  lowerName.includes("prop") || lowerName.includes("wire") || lowerName.includes("stand") || lowerName.includes("light") ||
-                  lowerName.includes("display") || lowerName.includes("mac") || lowerName.includes("pc") || lowerName.includes("laptop") ||
-                  lowerName.includes("tech") || lowerName.includes("glass") || lowerName.includes("button") || lowerName.includes("lamp") ||
-                  lowerName.includes("shelf") || lowerName.includes("board") ||
-                  lowerName.includes("cube") || lowerName.includes("box") || lowerName.includes("plane") || lowerName.includes("cylinder") ||
-                  lowerName.includes("rect") || lowerName.includes("circle")) {
-                  return;
-                }
+              if (
+                lowerName.includes("hat") ||
+                lowerName.includes("cap") ||
+                lowerName.includes("hair") ||
+                lowerName.includes("helmet")
+              ) {
+                applyMaterial(
+                  mesh,
+                  new THREE.MeshStandardMaterial({
+                    color: 0x111111,
+                    roughness: 0.62,
+                    metalness: 0.04,
+                  })
+                );
+                return;
+              }
 
-                // 2. CLOTHING - Specific Colors
-                // Cap/Hat - Black
-                if (lowerName.includes("hat") || lowerName.includes("cap") || lowerName.includes("hair") || lowerName.includes("helmet")) {
-                  mesh.material = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6 });
-                }
-                // Shirt/Top - Black
-                else if (lowerName.includes("shirt") || lowerName.includes("top") || lowerName.includes("sleeve") || lowerName.includes("torso") || lowerName.includes("hoodie") || lowerName.includes("jacket")) {
-                  mesh.material = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.7 });
-                }
-                // Pants - Dark
-                else if (lowerName.includes("pant") || lowerName.includes("leg") || lowerName.includes("trouser") || lowerName.includes("jeans")) {
-                  mesh.material = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 });
-                }
-                // Shoes - White
-                else if (lowerName.includes("shoe") || lowerName.includes("foot") || lowerName.includes("boot") || lowerName.includes("sneaker")) {
-                  mesh.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
-                }
+              if (
+                lowerName.includes("shirt") ||
+                lowerName.includes("top") ||
+                lowerName.includes("sleeve") ||
+                lowerName.includes("torso") ||
+                lowerName.includes("hoodie") ||
+                lowerName.includes("jacket") ||
+                lowerName.includes("body.shirt") ||
+                lowerName.includes("bodyshirt")
+              ) {
+                applyMaterial(
+                  mesh,
+                  new THREE.MeshStandardMaterial({
+                    color: 0x0d0d0d,
+                    roughness: 0.74,
+                    metalness: 0.02,
+                  })
+                );
+                return;
+              }
 
-                // 3. SKIN / FACE / MOUTH - FORCE PEACH COLOR
-                // Catches explicit skin parts AND falls through for anything else (like the face itself if unnamed)
-                // User explicitly asked for Mouth to be skin colored too.
-                else {
-                  mesh.material = new THREE.MeshStandardMaterial({
-                    color: 0xffcd94, // Warm Peach matches Ear/Neck
-                    roughness: 0.5,
-                    metalness: 0,
-                    map: null, // CRITICAL: Remove texture to force color
-                    vertexColors: false
-                  });
-                }
+              if (
+                lowerName.includes("pant") ||
+                lowerName.includes("trouser") ||
+                lowerName.includes("jeans")
+              ) {
+                applyMaterial(
+                  mesh,
+                  new THREE.MeshStandardMaterial({
+                    color: 0x1a1a1a,
+                    roughness: 0.82,
+                  })
+                );
+                return;
+              }
+
+              if (
+                lowerName.includes("shoe") ||
+                lowerName.includes("boot") ||
+                lowerName.includes("sneaker") ||
+                lowerName.includes("sole")
+              ) {
+                applyMaterial(
+                  mesh,
+                  new THREE.MeshStandardMaterial({
+                    color: lowerName.includes("sole") ? 0x1c1c1c : 0xf3f3f3,
+                    roughness: 0.48,
+                  })
+                );
+                return;
+              }
+
+              // Face.002 is an empty helper. Three.js sanitizes Plane.007 to Plane007.
+              if (
+                lowerName.includes("face") ||
+                lowerName.includes("ear") ||
+                lowerName.includes("neck") ||
+                lowerName.includes("hand") ||
+                lowerName.includes("head") ||
+                lowerName.includes("skin") ||
+                lowerName === "plane007" ||
+                lowerName === "plane.007" ||
+                (mesh as THREE.SkinnedMesh).isSkinnedMesh
+              ) {
+                applyMaterial(mesh, makeSkinMaterial());
               }
             });
             resolve(gltf);

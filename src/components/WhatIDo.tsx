@@ -90,20 +90,19 @@ const WhatIDo = () => {
               <h3>DEVELOP</h3>
               <h4>Description</h4>
               <p>
-                building web and mobile apps with flutter.dart and then react ,
-                typescript and vite.. and a little bit of magic
+                Building web, mobile, and Android apps with Flutter, React,
+                Kotlin, and modern backend tools.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
                 <div className="what-tags">Flutter</div>
-                <div className="what-tags">Dart</div>
                 <div className="what-tags">React</div>
+                <div className="what-tags">Kotlin</div>
+                <div className="what-tags">Next.js</div>
                 <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Vite</div>
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">Css</div>
                 <div className="what-tags">Node.js</div>
+                <div className="what-tags">PostgreSQL</div>
+                <div className="what-tags">Firebase</div>
               </div>
               <div className="what-arrow"></div>
             </div>

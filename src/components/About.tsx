@@ -6,10 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          As a creative developer based somewhere on earth i enjoy building
-          robust web and mobile applications having passion fo blending
-          technical expertise with creative edge. driven by curiosity, i always
-          explore to learn
+          Full-stack developer specializing in mobile, web, and UI/UX design,
+          with 6+ years building scalable, user-focused applications. I blend
+          engineering with design to turn complex problems into reliable
+          digital products.
         </p>
       </div>
     </div>

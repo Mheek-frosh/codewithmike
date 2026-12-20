@@ -6,6 +6,41 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const projects = [
+  {
+    title: "TrailWren",
+    category: "Co-founder · AI SOP Platform",
+    tools: "Product, Full-Stack, UI/UX, AI Workflows",
+    image: "/images/trailwren.png",
+    link: "https://www.trailwren.com",
+    alt: "TrailWren website",
+  },
+  {
+    title: "West Country Tires",
+    category: "Business Website",
+    tools: "Next.js, Booking, SEO, Responsive UI",
+    image: "/images/westcountrytires.png",
+    link: "https://westcountrytires.com",
+    alt: "West Country Tires website",
+  },
+  {
+    title: "Praestantia Ltd",
+    category: "Corporate Platform",
+    tools: "React, Next.js, UI/UX, CMS",
+    image: "/images/praestantia.png",
+    link: "https://www.praestantialtd.com",
+    alt: "Praestantia Projects Ltd website",
+  },
+  {
+    title: "PremPlus",
+    category: "Energy Company Site",
+    tools: "React, Next.js, Content, Design",
+    image: "/images/premplus.png",
+    link: "https://premplus.com.ng",
+    alt: "PremPlus website",
+  },
+];
+
 const Work = () => {
   useGSAP(() => {
     let translateX: number = 0;
@@ -28,7 +63,7 @@ const Work = () => {
       scrollTrigger: {
         trigger: ".work-section",
         start: "top top",
-        end: `+=${translateX}`, // Use actual scroll width
+        end: `+=${translateX}`,
         scrub: true,
         pin: true,
         id: "work",
@@ -40,7 +75,6 @@ const Work = () => {
       ease: "none",
     });
 
-    // Clean up (optional, good practice)
     return () => {
       timeline.kill();
       ScrollTrigger.getById("work")?.kill();
@@ -53,25 +87,25 @@ const Work = () => {
           My <span>Work</span>
         </h2>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
-            <div className="work-box" key={index}>
+          {projects.map((project, index) => (
+            <div className="work-box" key={project.link}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>{index % 2 === 0 ? "Web Mobile App" : "Cross-platform Solution"}</h4>
-                    <p>{index % 2 === 0 ? "React & Vite" : "Flutter & Dart"}</p>
+                    <h4>{project.title}</h4>
+                    <p>{project.category}</p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
-                <p>
-                  {index % 2 === 0
-                    ? "React, TypeScript, GSAP, CSS3"
-                    : "Flutter, Dart, Firebase, REST API"}
-                </p>
+                <p>{project.tools}</p>
               </div>
-              <WorkImage image="/images/placeholder.webp" alt="" />
+              <WorkImage
+                image={project.image}
+                alt={project.alt}
+                link={project.link}
+              />
             </div>
           ))}
         </div>
